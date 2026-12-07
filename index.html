@@ -1,1 +1,577 @@
-Hi
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xsktmnxosodaiphat - Góc Chia Sẻ & Tra Cứu Kết Quả Xổ Số Miền Nam Hôm Nay</title>
+    <link rel="icon" type="image/jpeg" href="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: {
+                            50: '#fdfbf7',
+                            100: '#f7f2ea',
+                            200: '#eddcc8',
+                            300: '#dfbe9b',
+                            400: '#cf9b6b',
+                            500: '#b87842',
+                            600: '#9e5d32',
+                            700: '#7f452a',
+                            800: '#673926',
+                            900: '#4a291d',
+                            950: '#170f0b',
+                        },
+                        amberGold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow-warm': 'glowWarm 2.5s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glowWarm: {
+                            '0%': { boxShadow: '0 0 15px rgba(184, 120, 66, 0.25)' },
+                            '100%': { boxShadow: '0 0 30px rgba(184, 120, 66, 0.6)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0b08;
+            color: #f7f2ea;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(184, 120, 66, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(127, 69, 42, 0.1) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+        .glass-panel {
+            background: rgba(23, 15, 11, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(184, 120, 66, 0.25);
+        }
+        .glass-card {
+            background: rgba(35, 23, 17, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(184, 120, 66, 0.2);
+        }
+        .glass-card:hover {
+            border-color: rgba(217, 119, 6, 0.5);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .warm-gradient-text {
+            background: linear-gradient(135deg, #f7f2ea 0%, #dfbe9b 50%, #cf9b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0b08;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a1811;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a291d;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-espresso-800/60 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo & Brand -->
+                <a href="https://xsktmnxosodaiphat.pages.dev/" class="flex items-center gap-3.5 group">
+                    <div class="relative">
+                        <img src="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg"
+                             alt="avatar-xsktmnxosodaiphat.jpg"
+                             class="w-11 h-11 rounded-full object-cover border-2 border-espresso-500/80 group-hover:scale-105 transition-transform duration-300 shadow-lg shadow-espresso-900/50">
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-espresso-950 rounded-full"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold tracking-tight text-white group-hover:text-amber-400 transition-colors">xsktmnxosodaiphat</span>
+                        <span class="text-xs text-espresso-200/70 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-amber-500 text-[10px]"></i> Blog Cá Nhân & Tra Cứu XSMN
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 bg-espresso-950/80 p-1.5 rounded-full border border-espresso-800/80">
+                    <a href="https://xsktmnxosodaiphat.pages.dev/" class="px-4 py-2 text-sm font-medium text-white bg-espresso-700 rounded-full shadow-sm shadow-espresso-600/30">Trang chủ</a>
+                    <a href="#xsmn-hom-nay" class="px-4 py-2 text-sm font-medium text-espresso-200 hover:text-amber-300 transition">Góc chia sẻ</a>
+                    <a href="#bai-viet-lien-quan" class="px-4 py-2 text-sm font-medium text-espresso-200 hover:text-amber-300 transition">Bài viết liên quan</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-espresso-900 border border-espresso-800 text-espresso-200 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-espresso-800 bg-espresso-950/95 px-4 pt-3 pb-6 space-y-2">
+            <a href="https://xsktmnxosodaiphat.pages.dev/" class="block px-3 py-2 rounded-lg text-base font-medium text-white bg-espresso-800/50 border border-espresso-700/50">Trang chủ</a>
+            <a href="#xsmn-hom-nay" class="block px-3 py-2 rounded-lg text-base font-medium text-espresso-200 hover:text-amber-300">Góc chia sẻ</a>
+            <a href="#bai-viet-lien-quan" class="block px-3 py-2 rounded-lg text-base font-medium text-espresso-200 hover:text-amber-300">Bài viết liên quan</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12" id="trang-chu">
+
+        <!-- Hero Banner Section -->
+        <section class="relative rounded-3xl overflow-hidden glass-panel border border-espresso-800/80 shadow-2xl">
+            <!-- Background Banner Image (1280x720) -->
+            <div class="relative aspect-video max-h-[420px] w-full overflow-hidden">
+                <img src="https://cdn.upanhlaylink.com/i/SYSIfRxl.jpg"
+                     alt="banner-xsktmnxosodaiphat-1280-720.jpg"
+                     class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso-950 via-espresso-950/60 to-transparent"></div>
+                <div class="absolute inset-0 bg-espresso-900/30 mix-blend-overlay"></div>
+            </div>
+
+            <!-- Profile Info Bar Overlapping -->
+            <div class="relative px-6 pb-8 pt-0 sm:px-10 flex flex-col md:flex-row items-center md:items-end gap-6 -mt-20 sm:-mt-24">
+
+                <!-- Avatar with Glowing Warm Border -->
+                <div class="relative group flex-shrink-0">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 via-espresso-500 to-amber-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-500 animate-pulse-slow"></div>
+                    <img src="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg"
+                         alt="avatar-xsktmnxosodaiphat.jpg"
+                         class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-espresso-950 shadow-2xl">
+                    <span class="absolute bottom-2 right-2 w-6 h-6 bg-emerald-500 border-4 border-espresso-950 rounded-full flex items-center justify-center text-[10px] text-white font-bold" title="Trạng thái: Online">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                </div>
+
+                <!-- Author Info -->
+                <div class="flex-1 text-center md:text-left space-y-2">
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 backdrop-blur-md">
+                            <i class="fa-solid fa-signal mr-1"></i> Online mỗi chiều
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 backdrop-blur-md">
+                            <i class="fa-solid fa-ticket mr-1"></i> Góc chia sẻ Xổ số miền Nam hôm nay
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white warm-gradient-text">
+                        xsktmnxosodaiphat
+                    </h1>
+
+                    <p class="text-espresso-200 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
+                        Chia sẻ kinh nghiệm và những thông tin hữu ích xoay quanh việc theo dõi kết quả Xổ số miền Nam hôm nay cùng Xổ số Đại Phát.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story & Main Narrative Section -->
+        <section id="xsmn-hom-nay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Main Story Card (8 Cols) -->
+            <div class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-10 border border-espresso-800/80 space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Section Header -->
+                <div class="flex items-center gap-3 border-b border-espresso-800/80 pb-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Chia Sẻ Theo Dõi Xổ Số Miền Nam Hôm Nay</h2>
+                        <p class="text-xs text-espresso-300/80">Góc nhỏ trao đổi kinh nghiệm & tra cứu cùng xsktmnxosodaiphat</p>
+                    </div>
+                </div>
+
+                <!-- Exact Content Block -->
+                <div class="space-y-5 text-espresso-100 text-base sm:text-lg leading-relaxed font-normal">
+                    <p class="first-letter:text-5xl first-letter:font-extrabold first-letter:text-amber-400 first-letter:mr-3 first-letter:float-left first-letter:leading-none">
+                        Chào mọi người, mình là <strong class="text-white font-semibold">xsktmnxosodaiphat</strong>. Mình lập trang cá nhân này để chia sẻ kinh nghiệm và những thông tin hữu ích xoay quanh việc theo dõi kết quả Xổ số miền Nam hôm nay dành cho anh em cùng chung sự quan tâm.
+                    </p>
+
+                    <p>
+                        Nếu bạn đang tìm một địa chỉ cập nhật kết quả Xổ số miền Nam hôm nay vừa nhanh, vừa chuẩn xác từng kết quả thì <strong class="text-amber-300 font-semibold">Xổ số Đại Phát</strong> chính là trang web đáng tin cậy để đồng hành mỗi chiều. Mình tin dùng và giới thiệu địa chỉ này bởi tốc độ hiển thị từng giải theo thời gian trực tiếp cực mượt, giao diện rõ ràng, số to dễ đọc trên cả điện thoại lẫn máy tính mà không phải mất công tải lại trang liên tục.
+                    </p>
+
+                    <div class="p-5 rounded-2xl bg-espresso-950/90 border-l-4 border-amber-500 my-6 shadow-inner space-y-2 border border-espresso-800/60">
+                        <p class="text-espresso-100 font-medium">
+                            Khung giờ quay thưởng trực tiếp Xổ số miền Nam hôm nay diễn ra cố định vào lúc <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold text-sm">16h15 chiều hàng ngày</span> cho tất cả các tỉnh thành mở thưởng trong ngày. Cách tra cứu trên Xổ số Đại Phát rất đơn giản: bạn chỉ cần mở trình duyệt, truy cập thẳng vào website của trang, chọn ngay mục Xổ số miền Nam hôm nay hoặc bấm vào tên đài mình cần xem là toàn bộ bảng kết quả từ giải tám đến giải đặc biệt sẽ hiện ra đầy đủ ngay lập tức.
+                        </p>
+                    </div>
+
+                    <p>
+                        Bạn hãy lưu lại địa chỉ của Xổ số Đại Phát vào trình duyệt hoặc ghé thăm trang ngay lúc <span class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold text-sm">16h15 chiều nay</span> để trải nghiệm tốc độ dò số chuẩn xác từng giây. Rất vui được kết nối và trò chuyện cùng mọi người tại góc nhỏ này!
+                    </p>
+                </div>
+
+                <!-- Interactive Author Signature -->
+                <div class="pt-6 border-t border-espresso-800/80 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg" alt="avatar-xsktmnxosodaiphat.jpg" class="w-10 h-10 rounded-full border border-amber-500/50 object-cover">
+                        <div>
+                            <span class="block text-sm font-bold text-white">xsktmnxosodaiphat</span>
+                            <span class="block text-xs text-espresso-300/80">Tác giả & Chia sẻ XSMN</span>
+                        </div>
+                    </div>
+                    <button id="like-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-espresso-900 border border-espresso-800 text-espresso-200 hover:text-pink-400 hover:border-pink-500/30 transition text-sm">
+                        <i class="fa-regular fa-heart text-pink-500"></i>
+                        <span id="like-count">186</span> Thích
+                    </button>
+                </div>
+            </div>
+
+            <!-- Golden Hour Banner / Countdown Widget (4 Cols) -->
+            <div class="lg:col-span-4 space-y-6">
+
+                <!-- Live Status & Countdown Card -->
+                <div class="glass-panel rounded-3xl p-6 border border-espresso-800/80 relative overflow-hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                            KHUNG GIỜ QUAY XSMN
+                        </span>
+                        <span class="text-xs text-espresso-300/80">Hàng Ngày</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-1">Trực Tiếp XSMN Hôm Nay</h3>
+                        <p class="text-xs text-espresso-300/80">Tất cả các tỉnh thành mở thưởng trong ngày</p>
+                    </div>
+
+                    <!-- Highlighted Time Box -->
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-espresso-950 to-espresso-900 border border-amber-500/30 text-center space-y-1">
+                        <span class="text-xs uppercase tracking-wider text-espresso-300 font-semibold">Giờ quay thưởng cố định</span>
+                        <div class="text-3xl font-black text-amber-400 tracking-tight gold-gradient-text">
+                            16:15
+                        </div>
+                        <p class="text-[11px] text-espresso-300/80">Từ giải tám đến giải đặc biệt trực tiếp</p>
+                    </div>
+
+                    <!-- Dynamic Countdown Clock to Next 16:15 -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs text-espresso-300/80">
+                            <span>Đếm ngược đến khung giờ 16h15:</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center" id="countdown-timer">
+                            <div class="bg-espresso-950 p-2 rounded-xl border border-espresso-800">
+                                <span class="block text-lg font-bold text-white" id="cd-days">00</span>
+                                <span class="text-[10px] text-espresso-400">Ngày</span>
+                            </div>
+                            <div class="bg-espresso-950 p-2 rounded-xl border border-espresso-800">
+                                <span class="block text-lg font-bold text-white" id="cd-hours">00</span>
+                                <span class="text-[10px] text-espresso-400">Giờ</span>
+                            </div>
+                            <div class="bg-espresso-950 p-2 rounded-xl border border-espresso-800">
+                                <span class="block text-lg font-bold text-white" id="cd-mins">00</span>
+                                <span class="text-[10px] text-espresso-400">Phút</span>
+                            </div>
+                            <div class="bg-espresso-950 p-2 rounded-xl border border-espresso-800">
+                                <span class="block text-lg font-bold text-amber-400" id="cd-secs">00</span>
+                                <span class="text-[10px] text-espresso-400">Giây</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Link Button -->
+                    <a href="https://xsktmnxosodaiphat.pages.dev/" class="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-center text-espresso-950 bg-amber-400 hover:bg-amber-300 transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                        <span>Trang Chủ Xổ Số Đại Phát</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Mini Highlight Card -->
+                <div class="glass-card rounded-2xl p-5 border border-espresso-800/80 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">Dò số nhanh, không cần tải lại</h4>
+                    </div>
+                    <p class="text-xs text-espresso-200/90 leading-relaxed">
+                        Hiển thị từng giải theo thời gian trực tiếp cực mượt, số to rõ nét trên điện thoại và máy tính từ giải tám đến giải đặc biệt.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Feature Articles Section (Bài Viết Liên Quan) -->
+        <section id="bai-viet-lien-quan" class="space-y-6">
+
+            <div class="flex items-center justify-between border-b border-espresso-800/80 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-newspaper text-amber-400 text-xl"></i>
+                        <span>Bài Viết Liên Quan</span>
+                    </h2>
+                    <p class="text-xs text-espresso-300/80 mt-1">Tổng hợp kinh nghiệm và hướng dẫn theo dõi kết quả Xổ số miền Nam hôm nay</p>
+                </div>
+                <a href="https://xsktmnxosodaiphat.pages.dev/" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition flex items-center gap-1">
+                    <span>Xem tất cả</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </a>
+            </div>
+
+            <!-- Related Articles Grid 3 Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Related Article 1 -->
+                <article class="glass-card rounded-2xl overflow-hidden border border-espresso-800/80 hover:border-amber-500/50 transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-video w-full overflow-hidden bg-espresso-950">
+                        <img src="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg"
+                             alt="blog.jpg"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-amber-500/90 text-espresso-950 text-[11px] font-bold shadow">
+                            Bài viết liên quan
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-xs text-espresso-300/80">
+                                <span class="text-amber-400 font-semibold"><i class="fa-regular fa-folder mr-1"></i>Kinh Nghiệm</span>
+                                <span>•</span>
+                                <span>16h15 hàng ngày</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2">
+                                Theo Dõi Kết Quả Xổ Số Miền Nam Hôm Nay Trực Tiếp Chuẩn Xác Tại Xổ Số Đại Phát
+                            </h3>
+                            <p class="text-xs text-espresso-200/80 line-clamp-3 leading-relaxed">
+                                Chia sẻ cách dò số nhanh từng giải từ giải tám đến giải đặc biệt lúc 16h15 chiều hàng ngày với giao diện rõ ràng, số to dễ nhìn.
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-espresso-800/80 flex items-center justify-between text-xs">
+                            <span class="text-espresso-300/80 font-medium">Tác giả: <strong class="text-espresso-100">xsktmnxosodaiphat</strong></span>
+                            <span class="text-amber-400 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Đọc bài <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Related Article 2 -->
+                <article class="glass-card rounded-2xl overflow-hidden border border-espresso-800/80 hover:border-amber-500/50 transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-video w-full overflow-hidden bg-espresso-950">
+                        <img src="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg"
+                             alt="blog.jpg"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-amber-500/90 text-espresso-950 text-[11px] font-bold shadow">
+                            Bài viết liên quan
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-xs text-espresso-300/80">
+                                <span class="text-amber-400 font-semibold"><i class="fa-solid fa-list-check mr-1"></i>Hướng Dẫn</span>
+                                <span>•</span>
+                                <span>Tất cả các đài</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2">
+                                Cách Tra Cứu Nhanh Từng Đài Mở Thưởng XSMN Không Cần Tải Lại Trang
+                            </h3>
+                            <p class="text-xs text-espresso-200/80 line-clamp-3 leading-relaxed">
+                                Chỉ cần mở trình duyệt, chọn mục Xổ số miền Nam hôm nay hoặc bấm vào tên đài cần xem là bảng kết quả hiện ra đầy đủ ngay lập tức.
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-espresso-800/80 flex items-center justify-between text-xs">
+                            <span class="text-espresso-300/80 font-medium">Tác giả: <strong class="text-espresso-100">xsktmnxosodaiphat</strong></span>
+                            <span class="text-amber-400 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Đọc bài <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Related Article 3 -->
+                <article class="glass-card rounded-2xl overflow-hidden border border-espresso-800/80 hover:border-amber-500/50 transition-all duration-300 flex flex-col group">
+                    <div class="relative aspect-video w-full overflow-hidden bg-espresso-950">
+                        <img src="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg"
+                             alt="blog.jpg"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-amber-500/90 text-espresso-950 text-[11px] font-bold shadow">
+                            Bài viết liên quan
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-xs text-espresso-300/80">
+                                <span class="text-amber-400 font-semibold"><i class="fa-regular fa-clock mr-1"></i>Lịch Quay</span>
+                                <span>•</span>
+                                <span>16h15 Chiều</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2">
+                                Kinh Nghiệm Dò Kết Quả Xổ Số Miền Nam Hôm Nay Mượt Mà Trên Điện Thoại & Máy Tính
+                            </h3>
+                            <p class="text-xs text-espresso-200/80 line-clamp-3 leading-relaxed">
+                                Lưu sẵn địa chỉ Xổ số Đại Phát để đồng hành mỗi chiều lúc 16h15 và cập nhật kết quả XSMN chuẩn xác từng giây.
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-espresso-800/80 flex items-center justify-between text-xs">
+                            <span class="text-espresso-300/80 font-medium">Tác giả: <strong class="text-espresso-100">xsktmnxosodaiphat</strong></span>
+                            <span class="text-amber-400 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                Đọc bài <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-espresso-800/80 bg-espresso-950/90 py-8 text-espresso-300 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-espresso-400">&copy; 2026 xsktmnxosodaiphat. All rights reserved.</p>
+
+            <!-- Social Links -->
+            <div class="flex items-center space-x-3">
+                <a href="https://x.com/xsktmndaiphat" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-espresso-900 border border-espresso-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="X">
+                    <i class="fa-brands fa-x-twitter text-base"></i>
+                </a>
+                <a href="https://www.pinterest.com/xsktmnxosodaiphat/" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-espresso-900 border border-espresso-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="Pinterest">
+                    <i class="fa-brands fa-pinterest text-base"></i>
+                </a>
+                <a href="https://www.twitch.tv/xsktmnxosodaiphat" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-lg bg-espresso-900 border border-espresso-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="Twitch">
+                    <i class="fa-brands fa-twitch text-base"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Embedded Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Toast Notification Helper
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const toast = document.createElement('div');
+                toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 border transition-all duration-300 transform translate-y-2 opacity-0 ${
+                    type === 'success'
+                        ? 'bg-espresso-950 text-amber-400 border-amber-500/40'
+                        : 'bg-espresso-950 text-espresso-200 border-espresso-700'
+                }`;
+
+                toast.innerHTML = `
+                    <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-amber-400' : 'fa-info-circle text-espresso-300'}"></i>
+                    <span>${message}</span>
+                `;
+
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-2', 'opacity-0');
+                }, 10);
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-2', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // Interactive Like Button
+            const likeBtn = document.getElementById('like-btn');
+            const likeCountEl = document.getElementById('like-count');
+            let liked = false;
+            let count = 186;
+
+            if (likeBtn && likeCountEl) {
+                likeBtn.addEventListener('click', () => {
+                    if (!liked) {
+                        count++;
+                        liked = true;
+                        likeBtn.classList.add('text-pink-400', 'border-pink-500/50', 'bg-pink-500/10');
+                        likeBtn.querySelector('i').classList.replace('fa-regular', 'fa-solid');
+                        showToast('Cảm ơn bạn đã thích chia sẻ của xsktmnxosodaiphat!');
+                    } else {
+                        count--;
+                        liked = false;
+                        likeBtn.classList.remove('text-pink-400', 'border-pink-500/50', 'bg-pink-500/10');
+                        likeBtn.querySelector('i').classList.replace('fa-solid', 'fa-regular');
+                    }
+                    likeCountEl.textContent = count;
+                });
+            }
+
+            // Countdown to Daily 16:15
+            function updateCountdown() {
+                const now = new Date();
+                const target = new Date();
+                target.setHours(16, 15, 0, 0);
+
+                if (now >= target) {
+                    target.setDate(target.getDate() + 1);
+                }
+
+                const diff = target - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / 1000 / 60) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+        });
+    </script>
+</body>
+</html>
