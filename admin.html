@@ -52,7 +52,7 @@
             background-attachment: fixed;
         }
         .glass-panel {
-            background: rgba(23, 15, 11, 0.85);
+            background: rgba(23, 15, 11, 0.88);
             backdrop-filter: blur(16px);
             border: 1px solid rgba(184, 120, 66, 0.25);
         }
@@ -73,6 +73,43 @@
     <!-- Toast -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+    <!-- Màn Hình Đăng Nhập Bằng Password -->
+    <div id="auth-gate" class="fixed inset-0 z-50 bg-[#0f0b08]/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl border border-amber-500/30">
+            <div class="text-center space-y-2">
+                <img src="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg" alt="avatar-xsktmnxosodaiphat.jpg" class="w-16 h-16 rounded-full mx-auto object-cover border-2 border-amber-400 shadow-lg">
+                <h1 class="text-xl font-extrabold text-white">Đăng Nhập Quản Trị CMS</h1>
+                <p class="text-xs text-espresso-300/80">Nhập mật khẩu quản trị để truy cập trang xuất bản bài viết</p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="admin-pass" class="block text-xs font-semibold uppercase tracking-wider text-espresso-200">Mật khẩu</label>
+                    <div class="relative">
+                        <input id="admin-pass" name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu Admin..."
+                               class="w-full px-4 py-3 pr-10 rounded-xl bg-espresso-950 border border-espresso-800 focus:border-amber-400 focus:outline-none text-sm text-white">
+                        <button type="button" id="toggle-pass-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-espresso-400 hover:text-amber-300 text-xs">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="login-error" class="hidden text-xs text-red-400 bg-red-950/60 border border-red-800/60 rounded-xl px-3 py-2 text-center"></p>
+
+                <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-espresso-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Đăng nhập</span>
+                </button>
+            </form>
+
+            <div class="text-center pt-2 border-t border-espresso-800/80">
+                <a href="index.html" class="text-xs text-espresso-400 hover:text-white transition">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="sticky top-0 z-40 w-full glass-panel border-b border-espresso-800/60">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -80,15 +117,19 @@
                 <img src="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg" alt="avatar-xsktmnxosodaiphat.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-amber-500/70">
                 <div>
                     <span class="text-base font-bold text-white group-hover:text-amber-400 transition">CMS xsktmnxosodaiphat</span>
-                    <span class="block text-xs text-espresso-300/80">Trang quản trị xuất bản bài viết</span>
+                    <span class="block text-xs text-emerald-400"><i class="fa-solid fa-circle-check text-[10px] mr-1"></i>Quản trị xuất bản bài viết</span>
                 </div>
             </a>
 
-            <div class="flex items-center gap-3">
-                <a href="index.html" class="px-4 py-2 rounded-xl bg-espresso-900 border border-espresso-700 hover:border-amber-400 text-xs sm:text-sm font-semibold text-espresso-100 hover:text-amber-300 transition flex items-center gap-2">
+            <div class="flex items-center gap-2.5">
+                <a href="index.html" class="px-3.5 py-2 rounded-xl bg-espresso-900 border border-espresso-700 hover:border-amber-400 text-xs sm:text-sm font-semibold text-espresso-100 hover:text-amber-300 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-house"></i>
-                    <span>Xem trang chủ</span>
+                    <span>Trang chủ</span>
                 </a>
+                <button type="button" id="logout-btn" class="px-3.5 py-2 rounded-xl bg-red-950/60 border border-red-800/60 hover:bg-red-900/70 text-xs sm:text-sm font-semibold text-red-300 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Đăng xuất</span>
+                </button>
             </div>
         </div>
     </header>
@@ -232,6 +273,7 @@
     </footer>
 
     <script>
+        const AUTH_SESSION_KEY = 'xsktmn_cms_auth_ok';
         const STORAGE_KEY = 'xsktmn_cms_posts_v1';
         const DEFAULT_THUMB = 'https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg';
 
@@ -388,6 +430,65 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            const authGate = document.getElementById('auth-gate');
+            const loginForm = document.getElementById('login-form');
+            const loginError = document.getElementById('login-error');
+            const loginSubmitBtn = document.getElementById('login-submit-btn');
+            const passInput = document.getElementById('admin-pass');
+
+            document.getElementById('toggle-pass-btn').addEventListener('click', () => {
+                passInput.type = passInput.type === 'password' ? 'text' : 'password';
+            });
+
+            if (sessionStorage.getItem(AUTH_SESSION_KEY) === '1') {
+                authGate.classList.add('hidden');
+            }
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                loginError.classList.add('hidden');
+
+                const password = passInput.value;
+                if (!password) return;
+
+                loginSubmitBtn.disabled = true;
+                loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang kiểm tra...</span>';
+
+                try {
+                    const res = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ password })
+                    });
+
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        loginError.textContent = data.error || 'Mật khẩu không chính xác.';
+                        loginError.classList.remove('hidden');
+                        return;
+                    }
+
+                    sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+                    passInput.value = '';
+                    authGate.classList.add('hidden');
+                    showToast('Đăng nhập CMS thành công!');
+                } catch {
+                    loginError.textContent = 'Không thể kết nối tới /api/login. Hãy kiểm tra Pages Function và Secret trên Cloudflare.';
+                    loginError.classList.remove('hidden');
+                } finally {
+                    loginSubmitBtn.disabled = false;
+                    loginSubmitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Đăng nhập</span>';
+                }
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                sessionStorage.removeItem(AUTH_SESSION_KEY);
+                passInput.value = '';
+                authGate.classList.remove('hidden');
+            });
+
+            // Logic trình soạn thảo CMS
             const titleInput = document.getElementById('post-title');
             const slugInput = document.getElementById('post-slug');
             const thumbInput = document.getElementById('post-thumb');
@@ -442,6 +543,10 @@
 
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
+                if (sessionStorage.getItem(AUTH_SESSION_KEY) !== '1') {
+                    authGate.classList.remove('hidden');
+                    return;
+                }
 
                 const title = titleInput.value.trim();
                 const slug = toSlug(slugInput.value || title);
