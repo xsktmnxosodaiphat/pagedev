@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị CMS - xsktmnxosodaiphat</title>
+    <link rel="icon" type="image/jpeg" href="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: {
+                            50: '#fdfbf7',
+                            100: '#f7f2ea',
+                            200: '#eddcc8',
+                            300: '#dfbe9b',
+                            400: '#cf9b6b',
+                            500: '#b87842',
+                            600: '#9e5d32',
+                            700: '#7f452a',
+                            800: '#673926',
+                            900: '#4a291d',
+                            950: '#170f0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0b08;
+            color: #f7f2ea;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(184, 120, 66, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(127, 69, 42, 0.1) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+        .glass-panel {
+            background: rgba(23, 15, 11, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(184, 120, 66, 0.25);
+        }
+        .preview-box h1, .preview-box h2, .preview-box h3 {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-top: 0.75rem;
+            margin-bottom: 0.4rem;
+        }
+        .preview-box h2 { font-size: 1.2rem; }
+        .preview-box p { margin-bottom: 0.6rem; line-height: 1.65; }
+        .preview-box ul, .preview-box ol { padding-left: 1.4rem; list-style: disc; margin-bottom: 0.6rem; }
+        .preview-box a { color: #fbbf24; text-decoration: underline; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-espresso-800/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="https://xsktmnxosodaiphat.pages.dev/" class="flex items-center gap-3 group">
+                <img src="https://cdn.upanhlaylink.com/i/orsdTQg3.jpg" alt="avatar-xsktmnxosodaiphat.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-amber-500/70">
+                <div>
+                    <span class="text-base font-bold text-white group-hover:text-amber-400 transition">CMS xsktmnxosodaiphat</span>
+                    <span class="block text-xs text-espresso-300/80">Trang quản trị xuất bản bài viết</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="px-4 py-2 rounded-xl bg-espresso-900 border border-espresso-700 hover:border-amber-400 text-xs sm:text-sm font-semibold text-espresso-100 hover:text-amber-300 transition flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Xem trang chủ</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main CMS -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Form Xuất Bản (7 Cols) -->
+            <form id="cms-form" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="border-b border-espresso-800 pb-4 flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Tạo &amp; Xuất Bản Bài Viết</h1>
+                        <p class="text-xs text-espresso-300/80 mt-1">Bài viết sau khi xuất bản sẽ tự động xuất hiện tại <code class="text-amber-300">index.html</code></p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Markdown &amp; HTML
+                    </span>
+                </div>
+
+                <!-- Tiêu đề -->
+                <div class="space-y-1.5">
+                    <label for="post-title" class="block text-sm font-semibold text-espresso-100">Tiêu đề <span class="text-amber-400">*</span></label>
+                    <input id="post-title" type="text" required placeholder="VD: Cách dò kết quả Xổ số miền Nam hôm nay lúc 16h15..."
+                           class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-espresso-800 focus:border-amber-400 focus:outline-none text-sm text-white">
+                </div>
+
+                <!-- Slug -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label for="post-slug" class="block text-sm font-semibold text-espresso-100">Slug <span class="text-amber-400">*</span></label>
+                        <button type="button" id="auto-slug-btn" class="text-xs text-amber-400 hover:underline">Tự tạo từ tiêu đề</button>
+                    </div>
+                    <input id="post-slug" type="text" required placeholder="cach-do-ket-qua-xo-so-mien-nam-hom-nay"
+                           class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-espresso-800 focus:border-amber-400 focus:outline-none text-sm font-mono text-amber-200">
+                </div>
+
+                <!-- Link ảnh thumb & Tag -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="post-thumb" class="block text-sm font-semibold text-espresso-100">Link ảnh thumb</label>
+                        <input id="post-thumb" type="url" value="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg"
+                               class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-espresso-800 focus:border-amber-400 focus:outline-none text-sm text-white">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="post-tag" class="block text-sm font-semibold text-espresso-100">Tag</label>
+                        <input id="post-tag" type="text" value="Xổ số miền Nam hôm nay" placeholder="VD: Kinh Nghiệm, XSMN..."
+                               class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-espresso-800 focus:border-amber-400 focus:outline-none text-sm text-white">
+                    </div>
+                </div>
+
+                <!-- Cấu hình định dạng nội dung: Markdown / HTML -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="post-content" class="block text-sm font-semibold text-espresso-100">Nội dung <span class="text-amber-400">*</span></label>
+                        <div class="inline-flex rounded-xl bg-espresso-950 p-1 border border-espresso-800">
+                            <button type="button" data-format="markdown" class="format-btn px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-espresso-950">
+                                Markdown
+                            </button>
+                            <button type="button" data-format="html" class="format-btn px-3 py-1 rounded-lg text-xs font-bold text-espresso-300 hover:text-white">
+                                HTML
+                            </button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="post-format" value="markdown">
+
+                    <textarea id="post-content" rows="8" required placeholder="Nhập nội dung bài viết theo định dạng Markdown hoặc HTML..."
+                              class="w-full px-4 py-3 rounded-xl bg-espresso-950 border border-espresso-800 focus:border-amber-400 focus:outline-none text-sm text-white leading-relaxed"></textarea>
+                </div>
+
+                <!-- Nút xuất bản -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-espresso-950 font-extrabold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Xuất bản</span>
+                    </button>
+                    <a href="index.html" class="px-5 py-3 rounded-xl bg-espresso-900 border border-espresso-700 hover:border-amber-400 text-sm font-semibold text-espresso-100 transition">
+                        Về trang chủ xem bài
+                    </a>
+                </div>
+            </form>
+
+            <!-- Xem Trước Trực Tiếp (5 Cols) -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-espresso-800 pb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-eye text-amber-400"></i>
+                        <span>Xem trước bài viết</span>
+                    </h2>
+                    <span id="preview-format-label" class="text-xs font-mono text-amber-300">MARKDOWN</span>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden bg-espresso-950 border border-espresso-800">
+                    <img id="preview-thumb" src="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg" alt="blog.jpg"
+                         onerror="this.src='https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg'"
+                         class="w-full aspect-video object-cover">
+                    <div class="p-4 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="preview-tag" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">Xổ số miền Nam hôm nay</span>
+                            <span id="preview-slug" class="font-mono text-espresso-400 truncate max-w-[170px]">/slug-bai-viet</span>
+                        </div>
+                        <h3 id="preview-title" class="text-lg font-bold text-white">Tiêu đề bài viết</h3>
+                        <div id="preview-content" class="preview-box text-xs text-espresso-200 max-h-60 overflow-y-auto pt-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh Sách Bài Viết Đã Xuất Bản -->
+        <section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-espresso-800 pb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Bài Viết Đang Hiển Thị Trên Trang Chủ</h2>
+                    <p class="text-xs text-espresso-300/80 mt-0.5">Quản lý các bài viết đã xuất bản</p>
+                </div>
+                <span id="cms-list-count" class="text-xs font-semibold text-amber-300"></span>
+            </div>
+
+            <div id="cms-posts-list" class="divide-y divide-espresso-800/80"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-espresso-800/80 bg-espresso-950/90 py-6 text-espresso-300 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-espresso-400">&copy; 2026 xsktmnxosodaiphat. All rights reserved.</p>
+            <div class="flex items-center space-x-3">
+                <a href="https://x.com/xsktmndaiphat" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-espresso-900 border border-espresso-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+                <a href="https://www.pinterest.com/xsktmnxosodaiphat/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-espresso-900 border border-espresso-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="Pinterest">
+                    <i class="fa-brands fa-pinterest"></i>
+                </a>
+                <a href="https://www.twitch.tv/xsktmnxosodaiphat" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg bg-espresso-900 border border-espresso-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="Twitch">
+                    <i class="fa-brands fa-twitch"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'xsktmn_cms_posts_v1';
+        const DEFAULT_THUMB = 'https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg';
+
+        const DEFAULT_POSTS = [
+            {
+                id: 'default-1',
+                title: 'Theo Dõi Kết Quả Xổ Số Miền Nam Hôm Nay Trực Tiếp Chuẩn Xác Tại Xổ Số Đại Phát',
+                slug: 'theo-doi-ket-qua-xo-so-mien-nam-hom-nay-truc-tiep',
+                thumb: DEFAULT_THUMB,
+                tag: 'Kinh Nghiệm',
+                format: 'markdown',
+                content: 'Chia sẻ cách dò số nhanh từng giải từ giải tám đến giải đặc biệt lúc **16h15 chiều hàng ngày** với giao diện rõ ràng, số to dễ nhìn trên cả điện thoại lẫn máy tính.',
+                createdAt: '2026-12-08T09:00:00.000Z'
+            },
+            {
+                id: 'default-2',
+                title: 'Cách Tra Cứu Nhanh Từng Đài Mở Thưởng XSMN Không Cần Tải Lại Trang',
+                slug: 'cach-tra-cuu-nhanh-tung-dai-mo-thuong-xsmn',
+                thumb: DEFAULT_THUMB,
+                tag: 'Hướng Dẫn',
+                format: 'markdown',
+                content: 'Chỉ cần mở trình duyệt, chọn mục **Xổ số miền Nam hôm nay** hoặc bấm vào tên đài cần xem là bảng kết quả hiện ra đầy đủ ngay lập tức.',
+                createdAt: '2026-12-07T09:00:00.000Z'
+            },
+            {
+                id: 'default-3',
+                title: 'Kinh Nghiệm Dò Kết Quả Xổ Số Miền Nam Hôm Nay Mượt Mà Trên Điện Thoại & Máy Tính',
+                slug: 'kinh-nghiem-do-ket-qua-xsmn-muot-ma',
+                thumb: DEFAULT_THUMB,
+                tag: 'Lịch Quay',
+                format: 'markdown',
+                content: 'Lưu sẵn địa chỉ **Xổ số Đại Phát** để đồng hành mỗi chiều lúc **16h15** và cập nhật kết quả XSMN chuẩn xác từng giây.',
+                createdAt: '2026-12-06T09:00:00.000Z'
+            }
+        ];
+
+        function toSlug(text = '') {
+            return text
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/[^a-z0-9\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-');
+        }
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getPosts() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
+                return DEFAULT_POSTS;
+            }
+            try {
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : DEFAULT_POSTS;
+            } catch {
+                return DEFAULT_POSTS;
+            }
+        }
+
+        function savePosts(posts) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-espresso-950 border border-amber-500/40 text-amber-300 text-xs font-semibold shadow-2xl flex items-center gap-2';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${escapeHtml(msg)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function updatePreview() {
+            const title = document.getElementById('post-title').value.trim() || 'Tiêu đề bài viết';
+            const slug = document.getElementById('post-slug').value.trim() || 'slug-bai-viet';
+            const thumb = document.getElementById('post-thumb').value.trim() || DEFAULT_THUMB;
+            const tag = document.getElementById('post-tag').value.trim() || 'Bài viết liên quan';
+            const format = document.getElementById('post-format').value;
+            const rawContent = document.getElementById('post-content').value;
+
+            document.getElementById('preview-title').textContent = title;
+            document.getElementById('preview-slug').textContent = `/${slug}`;
+            document.getElementById('preview-thumb').src = thumb;
+            document.getElementById('preview-tag').textContent = tag;
+            document.getElementById('preview-format-label').textContent = format.toUpperCase();
+
+            const previewContent = document.getElementById('preview-content');
+            if (format === 'html') {
+                previewContent.innerHTML = rawContent || '<p class="text-espresso-400 italic">Xem trước nội dung HTML...</p>';
+            } else {
+                previewContent.innerHTML = rawContent
+                    ? (window.marked ? marked.parse(rawContent) : escapeHtml(rawContent))
+                    : '<p class="text-espresso-400 italic">Xem trước nội dung Markdown...</p>';
+            }
+        }
+
+        function renderCmsList() {
+            const posts = getPosts();
+            const listEl = document.getElementById('cms-posts-list');
+            const countEl = document.getElementById('cms-list-count');
+            countEl.textContent = `${posts.length} bài viết`;
+
+            if (posts.length === 0) {
+                listEl.innerHTML = '<p class="py-6 text-center text-sm text-espresso-300/80">Chưa có bài viết nào.</p>';
+                return;
+            }
+
+            listEl.innerHTML = posts.map((post, idx) => `
+                <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${escapeHtml(post.thumb || DEFAULT_THUMB)}"
+                             alt="${escapeHtml(post.title)}"
+                             onerror="this.src='${DEFAULT_THUMB}'"
+                             class="w-16 h-12 rounded-lg object-cover border border-espresso-800 flex-shrink-0">
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-bold text-white truncate">${escapeHtml(post.title)}</h3>
+                            <div class="flex flex-wrap items-center gap-2 text-xs text-espresso-300/80 mt-0.5">
+                                <span class="text-amber-300 font-semibold">${escapeHtml(post.tag || 'XSMN')}</span>
+                                <span>•</span>
+                                <span class="font-mono text-[11px] truncate">/${escapeHtml(post.slug || '')}</span>
+                                <span>•</span>
+                                <span class="uppercase text-[10px] px-1.5 py-0.5 rounded bg-espresso-900 border border-espresso-700">${escapeHtml(post.format || 'markdown')}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" data-delete-idx="${idx}" class="delete-post-btn self-end sm:self-center px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-800/60 text-red-300 hover:bg-red-900/70 text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash"></i>
+                        <span>Xóa</span>
+                    </button>
+                </div>
+            `).join('');
+
+            listEl.querySelectorAll('.delete-post-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = Number(btn.getAttribute('data-delete-idx'));
+                    const nextPosts = getPosts().filter((_, i) => i !== idx);
+                    savePosts(nextPosts);
+                    renderCmsList();
+                    showToast('Đã xóa bài viết khỏi trang chủ.');
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const titleInput = document.getElementById('post-title');
+            const slugInput = document.getElementById('post-slug');
+            const thumbInput = document.getElementById('post-thumb');
+            const tagInput = document.getElementById('post-tag');
+            const contentInput = document.getElementById('post-content');
+            const formatInput = document.getElementById('post-format');
+            const form = document.getElementById('cms-form');
+
+            let slugManuallyEdited = false;
+
+            titleInput.addEventListener('input', () => {
+                if (!slugManuallyEdited) {
+                    slugInput.value = toSlug(titleInput.value);
+                }
+                updatePreview();
+            });
+
+            slugInput.addEventListener('input', () => {
+                slugManuallyEdited = true;
+                slugInput.value = toSlug(slugInput.value);
+                updatePreview();
+            });
+
+            document.getElementById('auto-slug-btn').addEventListener('click', () => {
+                slugManuallyEdited = false;
+                slugInput.value = toSlug(titleInput.value);
+                updatePreview();
+            });
+
+            [thumbInput, tagInput, contentInput].forEach(el => {
+                el.addEventListener('input', updatePreview);
+            });
+
+            document.querySelectorAll('.format-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const fmt = btn.getAttribute('data-format');
+                    formatInput.value = fmt;
+
+                    document.querySelectorAll('.format-btn').forEach(b => {
+                        const active = b.getAttribute('data-format') === fmt;
+                        b.classList.toggle('bg-amber-400', active);
+                        b.classList.toggle('text-espresso-950', active);
+                        b.classList.toggle('text-espresso-300', !active);
+                    });
+
+                    contentInput.placeholder = fmt === 'html'
+                        ? '<p>Nhập nội dung <strong>HTML</strong> tại đây...</p>'
+                        : 'Nhập nội dung **Markdown** tại đây...';
+                    updatePreview();
+                });
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const title = titleInput.value.trim();
+                const slug = toSlug(slugInput.value || title);
+                const thumb = thumbInput.value.trim() || DEFAULT_THUMB;
+                const tag = tagInput.value.trim() || 'Bài viết liên quan';
+                const format = formatInput.value;
+                const content = contentInput.value.trim();
+
+                if (!title || !slug || !content) return;
+
+                const newPost = {
+                    id: String(Date.now()),
+                    title,
+                    slug,
+                    thumb,
+                    tag,
+                    format,
+                    content,
+                    createdAt: new Date().toISOString()
+                };
+
+                const posts = getPosts();
+                posts.unshift(newPost);
+                savePosts(posts);
+
+                renderCmsList();
+                form.reset();
+                thumbInput.value = DEFAULT_THUMB;
+                tagInput.value = 'Xổ số miền Nam hôm nay';
+                formatInput.value = 'markdown';
+                slugManuallyEdited = false;
+                updatePreview();
+
+                showToast('Đã xuất bản! Bài viết đã tự động xuất hiện tại index.html.');
+            });
+
+            updatePreview();
+            renderCmsList();
+        });
+    </script>
+</body>
+</html>
