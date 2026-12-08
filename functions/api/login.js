@@ -1,4 +1,4 @@
-// functions/api/login.js
+// functions/api/login.js 
 
 function toHex(buffer) {
   return [...new Uint8Array(buffer)]
