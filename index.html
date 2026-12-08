@@ -47,7 +47,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Marked.js để render nội dung Markdown -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <style>
@@ -323,7 +322,6 @@
                 </div>
             </div>
 
-            <!-- Container render bài viết động -->
             <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
@@ -527,7 +525,6 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderPosts();
 
-            // Tự động đồng bộ nếu admin.html xuất bản ở tab khác
             window.addEventListener('storage', (e) => {
                 if (e.key === STORAGE_KEY) {
                     renderPosts();
