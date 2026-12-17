@@ -133,7 +133,6 @@
                 <nav class="hidden md:flex items-center gap-2 bg-espresso-950/80 p-1.5 rounded-full border border-espresso-800/80">
                     <a href="index.html" class="px-4 py-2 text-sm font-medium text-white bg-espresso-700 rounded-full shadow-sm shadow-espresso-600/30">Trang chủ</a>
                     <a href="#bai-viet-lien-quan" class="px-4 py-2 text-sm font-medium text-espresso-200 hover:text-amber-300 transition">Bài viết liên quan</a>
-                    <a href="admin.html" class="px-4 py-2 text-sm font-medium text-amber-300 hover:text-amber-200 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-pen-to-square text-xs"></i> Quản trị CMS
                     </a>
                 </nav>
@@ -149,7 +148,6 @@
         <div id="mobile-menu" class="hidden md:hidden border-t border-espresso-800 bg-espresso-950/95 px-4 pt-3 pb-6 space-y-2">
             <a href="index.html" class="block px-3 py-2 rounded-lg text-base font-medium text-white bg-espresso-800/50 border border-espresso-700/50">Trang chủ</a>
             <a href="#bai-viet-lien-quan" class="block px-3 py-2 rounded-lg text-base font-medium text-espresso-200 hover:text-amber-300">Bài viết liên quan</a>
-            <a href="admin.html" class="block px-3 py-2 rounded-lg text-base font-medium text-amber-300 hover:text-amber-200">Quản trị CMS</a>
         </div>
     </header>
 
@@ -316,9 +314,6 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <span id="post-count-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20"></span>
-                    <a href="admin.html" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-espresso-950 text-xs font-bold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-plus"></i> Đăng bài CMS
-                    </a>
                 </div>
             </div>
 
@@ -451,9 +446,6 @@
                 grid.innerHTML = `
                     <div class="col-span-full glass-card rounded-2xl p-8 text-center space-y-3">
                         <p class="text-espresso-200">Chưa có bài viết nào được xuất bản.</p>
-                        <a href="admin.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-espresso-950 font-bold text-xs">
-                            <i class="fa-solid fa-plus"></i> Tạo bài viết đầu tiên
-                        </a>
                     </div>
                 `;
                 return;
